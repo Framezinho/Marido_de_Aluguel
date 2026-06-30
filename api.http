@@ -1,0 +1,52 @@
+### Listar prestadores
+GET http://localhost:3000/prestadores
+
+### Cadastrar prestador
+POST http://localhost:3000/prestadores
+Content-Type: application/json
+
+{
+  "nome": "João Silva",
+  "cidade": "São Paulo",
+  "preco_hora": 120.0,
+  "avaliacao": 4.8,
+  "disponivel": true
+}
+
+### Buscar prestadores por cidade
+GET http://localhost:3000/prestadores/cidade/São%20Paulo
+
+### Listar agendamentos
+GET http://localhost:3000/agendamentos
+
+### Criar agendamento
+POST http://localhost:3000/agendamentos
+Content-Type: application/json
+
+{
+  "cliente_id": 1,
+  "prestador_id": 1,
+  "endereco": "Rua das Flores, 123",
+  "data_hora": "2026-07-01T14:00:00",
+  "modalidade": "imediato"
+}
+
+### Avaliar prestador
+POST http://localhost:3000/avaliacoes
+Content-Type: application/json
+
+{
+  "cliente_id": 1,
+  "prestador_id": 1,
+  "nota": 5,
+  "comentario": "Serviço excelente"
+}
+
+### Listar avaliações
+GET http://localhost:3000/avaliacoes
+
+### Checar clientes (rota de placeholder)
+GET http://localhost:3000/clientes
+
+### Checar categorias (rota de placeholder)
+GET http://localhost:3000/categorias
