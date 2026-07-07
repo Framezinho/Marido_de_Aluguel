@@ -4,5 +4,8 @@ const controller = require("../controllers/avaliacaoController");
 
 router.get("/", controller.listar);
 router.post("/", controller.avaliar);
+router.get("/:id", controller.buscarPorId);
+router.put("/:id", controller.atualizar);
+router.delete("/:id", controller.deletar);
 
 module.exports = router;

@@ -6,8 +6,8 @@ POST http://localhost:3000/prestadores
 Content-Type: application/json
 
 {
-  "nome": "João Silva",
-  "cidade": "São Paulo",
+  "nome": "Adalto Selau Sparremberger",
+  "cidade": "Porto Alegre",
   "preco_hora": 120.0,
   "avaliacao": 4.8,
   "disponivel": true
@@ -26,7 +26,7 @@ Content-Type: application/json
 {
   "cliente_id": 1,
   "prestador_id": 1,
-  "endereco": "Rua das Flores, 123",
+  "endereco": "Coronel Genuino, 130",
   "data_hora": "2026-07-01T14:00:00",
   "modalidade": "imediato"
 }
@@ -47,6 +47,47 @@ GET http://localhost:3000/avaliacoes
 
 ### Checar clientes (rota de placeholder)
 GET http://localhost:3000/clientes
+
+### Atualizar prestador
+PUT http://localhost:3000/prestadores/9
+Content-Type: application/json
+
+{
+  "preco_hora": 400.0,
+  "disponivel": false  
+}
+
+### Deletar prestador
+DELETE http://localhost:3000/prestadores/7
+Content-Type: application/json
+
+{
+  "status": "Prestador Deletado"
+}
+
+
+### Atualizar agendamento
+PUT http://localhost:3000/agendamentos/1
+Content-Type: application/json
+
+{
+  "status": "concluido"
+}
+
+### Deletar agendamento
+DELETE http://localhost:3000/agendamentos/1
+
+### Atualizar avaliação
+PUT http://localhost:3000/avaliacoes/1
+Content-Type: application/json
+
+{
+  "nota": 4,
+  "comentario": "Bom, mas pode melhorar"
+}
+
+### Deletar avaliação
+DELETE http://localhost:3000/avaliacoes/1
 
 ### Checar categorias (rota de placeholder)
 GET http://localhost:3000/categorias

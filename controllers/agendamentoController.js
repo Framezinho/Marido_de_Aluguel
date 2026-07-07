@@ -46,3 +46,38 @@ exports.listar = async (req, res) => {
         res.status(500).json({ error: "Erro ao listar agendamentos", details: error.message });
     }
 };
+
+exports.buscarPorId = async (req, res) => {
+    try {
+        const agendamento = await Agendamento.findByPk(req.params.id);
+        if (!agendamento) return res.status(404).json({ error: "Agendamento não encontrado" });
+        res.json(agendamento);
+    } catch (error) {
+        console.error("Erro ao buscar agendamento:", error);
+        res.status(500).json({ error: "Erro ao buscar agendamento", details: error.message });
+    }
+};
+
+exports.atualizar = async (req, res) => {
+    try {
+        const agendamento = await Agendamento.findByPk(req.params.id);
+        if (!agendamento) return res.status(404).json({ error: "Agendamento não encontrado" });
+        await agendamento.update(req.body);
+        res.json(agendamento);
+    } catch (error) {
+        console.error("Erro ao atualizar agendamento:", error);
+        res.status(500).json({ error: "Erro ao atualizar agendamento", details: error.message });
+    }
+};
+
+exports.deletar = async (req, res) => {
+    try {
+        const agendamento = await Agendamento.findByPk(req.params.id);
+        if (!agendamento) return res.status(404).json({ error: "Agendamento não encontrado" });
+        await agendamento.destroy();
+        res.status(204).end();
+    } catch (error) {
+        console.error("Erro ao deletar agendamento:", error);
+        res.status(500).json({ error: "Erro ao deletar agendamento", details: error.message });
+    }
+};
