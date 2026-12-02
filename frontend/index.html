@@ -1,6 +1,66 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f8fb"><title>Marido de Aluguel | Serviços para sua casa</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head><body>
-<header class="top"><div class="top-inner"><a href="#inicio" class="brand"><span class="brand-icon" data-icon="house"></span><span>marido<span class="brand-accent">de aluguel</span><small>CUIDADO COM A SUA CASA</small></span></a><button class="icon-btn mobile-menu" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" data-icon="menu"></button><nav id="nav" aria-label="Menu principal"><a href="#inicio" data-nav="inicio">Início</a><a href="#profissionais" data-nav="profissionais">Profissionais</a><a href="#agendamentos" data-nav="agendamentos">Agendamentos</a><a href="#gestao" data-nav="gestao">Gerenciar</a></nav><div class="top-actions"><button class="connection" id="connection" title="Configurar conexão"><span class="dot"></span><span id="connectionText">Conectando</span></button><button class="btn primary small" id="profileButton"><span data-icon="user"></span><span>Meu perfil</span></button></div></div></header>
-<main class="wrap" id="main" tabindex="-1"><div id="notice" class="notice" hidden></div><div id="view"></div></main>
-<footer><div class="wrap footer-inner"><div class="brand footer-brand"><span class="brand-icon" data-icon="house"></span><span>marido<span class="brand-accent">de aluguel</span></span></div><span>Serviços residenciais, de um jeito simples.</span><span>Projeto acadêmico • API REST</span></div></footer>
-<dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="icon-btn" id="closeDialog" aria-label="Fechar" data-icon="x"></button></div><div id="dialogContent"></div></dialog><div id="toast" role="status" aria-live="polite"></div><noscript>Ative o JavaScript para utilizar este sistema.</noscript>
-</body></html>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8f6">
+    <meta name="description" content="Encontre profissionais para serviços residenciais, compare preços e agende atendimentos.">
+    <title>Marido de Aluguel | Serviços para sua casa</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="top">
+        <div class="top-inner">
+            <a href="#inicio" class="brand">
+                <span class="brand-icon" data-icon="house"></span>
+                <span>marido<span class="brand-accent">de aluguel</span>
+                    <small>CUIDADO COM A SUA CASA</small>
+                </span>
+            </a>
+            <button type="button" class="icon-btn mobile-menu" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav" data-icon="menu"></button>
+            <nav id="nav" aria-label="Menu principal">
+                <a href="#inicio" data-nav="inicio">Início</a>
+                <a href="#profissionais" data-nav="profissionais">Profissionais</a>
+                <a href="#agendamentos" data-nav="agendamentos">Agendamentos</a>
+                <a href="#gestao" data-nav="gestao">Gerenciar</a>
+            </nav>
+            <div class="top-actions">
+                <button type="button" class="connection" id="connection" title="Configurar conexão">
+                    <span class="dot"></span>
+                    <span id="connectionText">Conectando</span>
+                </button>
+                <button type="button" class="btn primary small" id="profileButton">
+                    <span data-icon="user"></span>
+                    <span>Meu perfil</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="wrap" id="main" tabindex="-1">
+        <div id="notice" class="notice" hidden></div>
+        <div id="view"></div>
+    </main>
+    <footer>
+        <div class="wrap footer-inner">
+            <div class="brand footer-brand">
+                <span class="brand-icon" data-icon="house"></span>
+                <span>marido<span class="brand-accent">de aluguel</span></span>
+            </div>
+            <span>Serviços residenciais, de um jeito simples.</span>
+            <span>Projeto acadêmico • API REST</span>
+        </div>
+    </footer>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+        <div class="dialog-head">
+            <h2 id="dialogTitle"></h2>
+            <button type="button" class="icon-btn" id="closeDialog" aria-label="Fechar" data-icon="x"></button>
+        </div>
+        <div id="dialogContent"></div>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <noscript>Ative o JavaScript para utilizar este sistema.</noscript>
+
+</body>
+</html>
