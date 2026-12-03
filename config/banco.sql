@@ -59,7 +59,29 @@ INSERT IGNORE INTO clientes (id, nome, telefone, cidade) VALUES
 INSERT IGNORE INTO categorias (id, nome) VALUES
     (1, 'Elétrica'),
     (2, 'Hidráulica'),
-    (3, 'Jardinagem');
+    (3, 'Jardinagem'),
+    (4, 'Ar-condicionado'),
+    (5, 'Pintura'),
+    (6, 'Marcenaria'),
+    (7, 'Montagem de móveis'),
+    (8, 'Limpeza residencial'),
+    (9, 'Alvenaria'),
+    (10, 'Serralheria'),
+    (11, 'Chaveiro'),
+    (12, 'Instalação de câmeras'),
+    (13, 'Manutenção de eletrodomésticos'),
+    (14, 'Instalação de TV'),
+    (15, 'Reparos gerais'),
+    (16, 'Instalação de pisos'),
+    (17, 'Gesso e Drywall'),
+    (18, 'Vidraçaria'),
+    (19, 'Limpeza de piscinas'),
+    (20, 'Manutenção de telhados'),
+    (21, 'Desentupimento'),
+    (22, 'Dedetização'),
+    (23, 'Instalação de cortinas e persianas'),
+    (24, 'Informática e redes'),
+    (25, 'Limpeza de estofados');
 
 INSERT IGNORE INTO prestadores (id, nome, cidade, preco_hora, avaliacao, disponivel) VALUES
     (1, 'José Pedro', 'São Paulo', 100.00, 4.7, TRUE),

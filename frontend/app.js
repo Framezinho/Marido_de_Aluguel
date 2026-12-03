@@ -127,8 +127,37 @@ function cats(p) {
 }
 
 function categoryIcon(name) {
-    let s = norm(name);
-    return s.includes('eletr') ? 'bolt' : s.includes('hidra') || s.includes('encan') ? 'drop' : s.includes('pint') ? 'paint' : s.includes('limp') || s.includes('diar') ? 'spark' : s.includes('jard') ? 'leaf' : 'tool'
+    const s = norm(name);
+
+    const icons = {
+        'eletrica': 'bolt',
+        'hidraulica': 'drop',
+        'jardinagem': 'leaf',
+        'ar-condicionado': 'snowflake',
+        'pintura': 'paint',
+        'marcenaria': 'hammer',
+        'montagem de moveis': 'chair',
+        'limpeza residencial': 'spark',
+        'alvenaria': 'brick',
+        'serralheria': 'anvil',
+        'chaveiro': 'key',
+        'instalacao de cameras': 'camera',
+        'manutencao de eletrodomesticos': 'washer',
+        'instalacao de tv': 'tv',
+        'reparos gerais': 'tool',
+        'instalacao de pisos': 'layers',
+        'gesso e drywall': 'construction',
+        'vidracaria': 'window',
+        'limpeza de piscinas': 'waves',
+        'manutencao de telhados': 'house',
+        'desentupimento': 'pipe',
+        'dedetizacao': 'bug',
+        'instalacao de cortinas e persianas': 'blinds',
+        'informatica e redes': 'monitor',
+        'limpeza de estofados': 'sofa'
+    };
+
+    return icons[s] || 'tool';
 }
 
 function initials(name) {
