@@ -1306,3 +1306,5 @@ dialog::backdrop {
 @keyframes service-reveal { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 600px) { .service-summary { padding: 13px; gap: 10px; } .service-content { padding: 10px; grid-template-columns: repeat(2,minmax(0,1fr)); } .service-content .category { overflow-wrap: anywhere; } }
 @media (prefers-reduced-motion: reduce) { .service-chevron { transition: none; } .service-group[open] .service-content { animation: none; } }
+
+.booking-card .actions { flex-wrap: wrap; gap: 8px; }

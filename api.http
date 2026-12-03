@@ -91,3 +91,9 @@ DELETE http://localhost:3000/avaliacoes/1
 
 ### Checar categorias (rota de placeholder)
 GET http://localhost:3000/categorias
+
+### Cancelar agendamento (ajuste o ID para um pendente)
+PUT http://localhost:3000/agendamentos/2
+Content-Type: application/json
+
+{"status":"cancelado"}

@@ -188,6 +188,20 @@ function initials(name) {
     return String(name || '?').trim().split(/\s+/).slice(0, 2).map(x => x[0]?.toUpperCase()).join('')
 }
 
+function bookingStatus(b) {
+    const raw = norm(b.status ?? b.situacao ?? '').trim().replace(/\s+/g, '_');
+    return ({pendente:'pendente', confirmado:'pendente', em_andamento:'pendente', agendado:'pendente', concluido:'concluido', concluida:'concluido', cancelado:'cancelado', cancelada:'cancelado'})[raw] || '';
+}
+
+function bookingActions(b) {
+    const id = esc(b.id), status = bookingStatus(b);
+    if (status === 'concluido') return `<button class="btn soft small" data-action="rate" data-id="${id}">Avaliar</button>`;
+    if (status === 'cancelado') return '';
+    return `${!status ? `<button class="btn primary small" data-action="pending" data-id="${id}">Confirmar / Pendente</button>` : ''}
+        <button class="btn primary small" data-action="complete" data-id="${id}">Concluir</button>
+        <button class="btn secondary small" data-action="cancelbooking" data-id="${id}">Cancelar</button>`;
+}
+
 function statusLabel(s) {
     return ({
         pendente: 'Pendente',
@@ -269,7 +283,7 @@ function demoRequest(path, method, body) {
 
         if (resource === 'avaliacoes') {
             const b = db.agendamentos.find(x => same(x.id, body.agendamento_id));
-            if (!b || b.status !== 'concluido') throw Error('Atendimento não concluído');
+            if (!b || bookingStatus(b) !== 'concluido') throw Error('Atendimento não concluído');
             if (rows.some(x => same(x.agendamento_id, b.id))) throw Error('Atendimento já avaliado');
 
             const p = db.prestadores.find(x => same(x.id, body.prestador_id));
@@ -564,24 +578,20 @@ function bookings() {
         : [];
 
     const shown = rows
-        .filter(b => state.bookingFilter === 'todos' || b.status === state.bookingFilter)
+        .filter(b => state.bookingFilter === 'todos' || bookingStatus(b) === state.bookingFilter)
         .sort((a, b) => new Date(b.data_hora) - new Date(a.data_hora));
 
     const bookingCards = shown.map(b => {
         const p = find('prestadores', b.prestador_id);
 
-        const action = b.status === 'concluido'
-            ? `<button class="btn soft small" data-action="rate" data-id="${esc(b.id)}">Avaliar</button>`
-            : b.status === 'pendente'
-            ? `<button class="btn secondary small" data-action="cancelbooking" data-id="${esc(b.id)}">Cancelar</button>`
-            : '';
+        const action = bookingActions(b);
 
         return `
             <article class="panel booking-card">
                 <div>
                     <h3>${esc(p?.nome || 'Prestador #' + b.prestador_id)}</h3>
                     <p>${esc(b.endereco)}</p>
-                    ${statusPill(b.status)}
+                    ${statusPill(bookingStatus(b) || "Sem status")}
                 </div>
                 <div>
                     <p>Data e horário</p>
@@ -714,10 +724,8 @@ function tableRender() {
             c = cell(find('clientes', r.cliente_id)?.nome || r.cliente_id) +
                 cell(find('prestadores', r.prestador_id)?.nome || r.prestador_id) +
                 cell(fmtDate(r.data_hora)) + cell(money(r.valor)) +
-                `<td>${statusPill(r.status)}</td>
-                <td>${r.status === 'pendente'
-                    ? `<button class="btn soft small" data-action="complete" data-id="${id}">Concluir</button>`
-                    : '—'}</td>`;
+                `<td>${statusPill(bookingStatus(r) || "Sem status")}</td>
+                <td><div class="actions">${bookingActions(r)}</div></td>`;
         }
 
         if (k === 'avaliacoes') {
@@ -913,7 +921,7 @@ function record(k, id = null, profileNew = false) {
 
 function rate(id) {
     const b = find('agendamentos', id);
-    if (!b || b.status !== 'concluido' || !same(b.cliente_id, state.client)) return;
+    if (!b || bookingStatus(b) !== 'concluido' || !same(b.cliente_id, state.client)) return;
 
     open('Avaliar atendimento', form(`
         <input type="hidden" name="id" value="${esc(id)}">
@@ -1022,6 +1030,11 @@ document.addEventListener('click', e => {
         }
     }
 
+    if (a === 'pending') {
+        confirmAction('Confirmar atendimento', 'Marcar este agendamento como pendente?',
+            'agendamentos', id, { status: 'pendente' });
+    }
+
     if (a === 'complete') {
         confirmAction('Concluir atendimento', 'Marcar este agendamento como concluído?',
             'agendamentos', id, { status: 'concluido' });
@@ -1100,7 +1113,8 @@ document.addEventListener('submit', async e => {
                 prestador_id: Number(d.get('prestador_id')),
                 endereco: d.get('endereco').trim(),
                 data_hora: date.replace('T', ' ') + ':00',
-                modalidade: d.get('modalidade')
+                modalidade: d.get('modalidade'),
+                status: 'pendente'
             });
 
             state.client = Number(d.get('cliente_id'));

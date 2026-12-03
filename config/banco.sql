@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS agendamentos (
     data_hora DATETIME NOT NULL,
     modalidade ENUM('imediato','agendado') NOT NULL,
     valor DECIMAL(10,2) NOT NULL,
-    status ENUM('pendente','concluido') DEFAULT 'pendente',
+    status ENUM('pendente','concluido','cancelado') DEFAULT 'pendente',
     FOREIGN KEY(cliente_id) REFERENCES clientes(id),
     FOREIGN KEY(prestador_id) REFERENCES prestadores(id)
 );

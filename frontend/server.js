@@ -15,7 +15,12 @@ const files = {
     '/': 'index.html',
     '/index.html': 'index.html',
     '/style.css': 'style.css',
-    '/app.js': 'app.js'
+    '/app.js': 'app.js',
+    '/frontend': 'index.html',
+    '/frontend/': 'index.html',
+    '/frontend/index.html': 'index.html',
+    '/frontend/style.css': 'style.css',
+    '/frontend/app.js': 'app.js'
 };
 const types = {
     '.html': 'text/html; charset=utf-8',
@@ -32,7 +37,7 @@ function fail(res, code, message) {
 function proxyRequest(req, res, url) {
     const route = url.pathname.slice(5);
     const parts = route.split('/');
-    const allowedMethod = ['GET', 'POST', 'PUT', 'PATCH'].includes(req.method);
+    const allowedMethod = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method);
     const allowedResource = resources.has(parts[0]);
     const validPath = parts.length === 1 || (parts.length === 2 && /^\d+$/.test(parts[1]));
 

@@ -1,8 +1,12 @@
 const Prestador = require("../models/Prestador");
+const Categoria = require("../models/Categoria");
+const sequelize = require("../config/database");
+Prestador.belongsToMany(Categoria, {through: sequelize.define("PrestadorCategoria", {prestador_id: {type: require("sequelize").DataTypes.INTEGER, primaryKey: true}, categoria_id: {type: require("sequelize").DataTypes.INTEGER, primaryKey: true}}, {tableName: "prestador_categoria", timestamps: false}), foreignKey: "prestador_id", otherKey: "categoria_id", as: "categorias", timestamps: false});
+const include = [{model: Categoria, as: "categorias", through: {attributes: []}}];
 
 exports.listar = async (req, res) => {
     try {
-        const lista = await Prestador.findAll();
+        const lista = await Prestador.findAll({include});
         res.json(lista);
     } catch (error) {
         console.error("Erro ao listar prestadores:", error);
@@ -12,7 +16,11 @@ exports.listar = async (req, res) => {
 
 exports.cadastrar = async (req, res) => {
     try {
-        const novo = await Prestador.create(req.body);
+        const novo = await sequelize.transaction(async transaction => {
+            const p = await Prestador.create(req.body, {transaction});
+            if (Array.isArray(req.body.categorias)) await p.setCategorias(req.body.categorias, {transaction});
+            return p.reload({include, transaction});
+        });
         res.status(201).json(novo);
     } catch (error) {
         console.error("Erro ao cadastrar prestador:", error);
@@ -26,7 +34,7 @@ exports.buscarCidade = async (req, res) => {
         const lista = await Prestador.findAll({
             where: {
                 cidade: cidade
-            }
+            }, include
         });
         res.json(lista);
     } catch (error) {
@@ -38,7 +46,7 @@ exports.buscarCidade = async (req, res) => {
 exports.buscarPorId = async (req, res) => {
     try {
         const id = req.params.id;
-        const prestador = await Prestador.findByPk(id);
+        const prestador = await Prestador.findByPk(id, {include});
         if (!prestador) return res.status(404).json({ error: "Prestador não encontrado" });
         res.json(prestador);
     } catch (error) {
@@ -52,7 +60,11 @@ exports.atualizar = async (req, res) => {
         const id = req.params.id;
         const prestador = await Prestador.findByPk(id);
         if (!prestador) return res.status(404).json({ error: "Prestador não encontrado" });
-        await prestador.update(req.body);
+        await sequelize.transaction(async transaction => {
+            await prestador.update(req.body, {transaction});
+            if (Array.isArray(req.body.categorias)) await prestador.setCategorias(req.body.categorias, {transaction});
+        });
+        await prestador.reload({include});
         res.json(prestador);
     } catch (error) {
         console.error("Erro ao atualizar prestador:", error);

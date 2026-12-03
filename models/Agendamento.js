@@ -22,6 +22,11 @@ const Agendamento = sequelize.define("Agendamento", {
         type: DataTypes.STRING,
         allowNull: false
     },
+    status: {
+        type: DataTypes.ENUM("pendente", "concluido", "cancelado"),
+        allowNull: false,
+        defaultValue: "pendente"
+    },
     valor: {
         type: DataTypes.FLOAT,
         allowNull: false

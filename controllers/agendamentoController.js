@@ -15,7 +15,11 @@ exports.agendar = async (req, res) => {
             return res.status(404).json({ error: "Prestador não encontrado" });
         }
 
-        let valor = prestador.preco_hora;
+        if (!["imediato", "agendado"].includes(modalidade) || !Number.isFinite(new Date(data_hora).getTime())) {
+            return res.status(400).json({ error: "Modalidade ou data inválida" });
+        }
+        if (modalidade === "imediato" && !prestador.disponivel) return res.status(409).json({error: "Prestador ocupado"});
+        let valor = Number(prestador.preco_hora);
 
         if (modalidade === "imediato") {
             valor = valor * 1.20;
@@ -27,7 +31,8 @@ exports.agendar = async (req, res) => {
             endereco,
             data_hora,
             modalidade,
-            valor
+            valor: Math.round(valor * 100) / 100,
+            status: "pendente"
         });
 
         res.status(201).json(agendamento);
@@ -62,6 +67,10 @@ exports.atualizar = async (req, res) => {
     try {
         const agendamento = await Agendamento.findByPk(req.params.id);
         if (!agendamento) return res.status(404).json({ error: "Agendamento não encontrado" });
+        if (Object.prototype.hasOwnProperty.call(req.body, "status")) {
+            if (!["pendente", "concluido", "cancelado"].includes(req.body.status)) return res.status(400).json({error: "Status inválido"});
+            if (agendamento.status !== "pendente" && agendamento.status !== req.body.status) return res.status(409).json({error: "Atendimento já encerrado"});
+        }
         await agendamento.update(req.body);
         res.json(agendamento);
     } catch (error) {
