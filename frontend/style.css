@@ -1285,3 +1285,24 @@ dialog::backdrop {
         transition: none;
     }
 }
+
+/* Grupos de serviços expansíveis */
+.service-groups { display: grid; gap: 12px; }
+.service-group { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.service-summary { display: flex; align-items: center; gap: 14px; padding: 16px 20px; cursor: pointer; list-style: none; }
+.service-summary::-webkit-details-marker { display: none; }
+.service-summary:hover { background: #f7faf9; }
+.service-summary:focus-visible { outline: 2px solid var(--primary); outline-offset: -3px; }
+.service-summary .category-icon { flex: 0 0 44px; background: #e5f4eb; color: #247a57; }
+.service-title { display: grid; gap: 4px; flex: 1; min-width: 0; color: var(--ink); }
+.service-title small { font-size: 13px; color: #647478; font-weight: 400; }
+.service-chevron { display: grid; place-items: center; width: 28px; height: 28px; color: #647478; transition: transform .2s ease; }
+.service-chevron svg { width: 20px; height: 20px; }
+.service-group[open] .service-chevron { transform: rotate(180deg); }
+.service-group[open] .service-summary { border-bottom: 1px solid var(--line); }
+.service-content { padding: 16px; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); background: #f7f9f8; }
+.service-content .category { min-height: 94px; box-shadow: none; }
+.service-group[open] .service-content { animation: service-reveal .2s ease-out; }
+@keyframes service-reveal { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 600px) { .service-summary { padding: 13px; gap: 10px; } .service-content { padding: 10px; grid-template-columns: repeat(2,minmax(0,1fr)); } .service-content .category { overflow-wrap: anywhere; } }
+@media (prefers-reduced-motion: reduce) { .service-chevron { transition: none; } .service-group[open] .service-content { animation: none; } }

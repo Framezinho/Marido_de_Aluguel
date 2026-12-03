@@ -6,6 +6,28 @@ const $$ = selector => [...document.querySelectorAll(selector)];
 
 // Ícones usados na interface
 const paths = {
+    snowflake: 'M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M20 14l-4 1 1 4M4 14l4 1-1 4M20 10l-4-1 1-4',
+    hammer: 'M14 4l6 6-3 3-3-3-9 11-3-3 11-9-3-3 3-3z',
+    chair: 'M5 12V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6M4 12h16v6H4zM6 18v3M18 18v3',
+    brick: 'M2 4h20v16H2zM2 9h20M2 15h20M8 4v5M16 4v5M12 9v6M8 15v5M16 15v5',
+    anvil: 'M2 5h20l-4 6h-5v5l5 3v2H6v-2l4-3v-5H6z',
+    key: 'M14 3a6 6 0 1 1-4 10L3 20v-4l5-5a6 6 0 0 1 6-8zM16 7h.01',
+    camera: 'M3 6h13v10H3zM16 9l5-3v10l-5-3M8 16v4h7',
+    washer: 'M4 2h16v20H4zM4 7h16M7 5h.01M10 5h.01M17 14a5 5 0 1 1-10 0 5 5 0 0 1 10 0z',
+    tv: 'M2 4h20v14H2zM8 22h8M12 18v4',
+    layers: 'M12 3l10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5',
+    construction: 'M3 8h18v6H3zM5 14v7M19 14v7M7 8l5 6M14 8l5 6',
+    window: 'M3 3h18v18H3zM12 3v18M3 12h18M6 9l3-3',
+    waves: 'M2 6q3-4 6 0t6 0 6 0M2 12q3-4 6 0t6 0 6 0M2 18q3-4 6 0t6 0 6 0',
+    pipe: 'M3 3h7v8a3 3 0 0 0 3 3h8v7h-8A10 10 0 0 1 3 11zM2 3h9M21 13v9',
+    bug: 'M8 7l-3-4M16 7l3-4M12 8a5 5 0 0 1 5 5v3a5 5 0 0 1-10 0v-3a5 5 0 0 1 5-5zM12 8V5M7 12H3M17 12h4M7 17l-4 3M17 17l4 3M12 12v9',
+    blinds: 'M3 3h18v18H3zM3 7h18M3 11h18M3 15h18M3 19h18M17 3v19',
+    monitor: 'M2 3h20v14H2zM12 17v4M7 21h10',
+    sofa: 'M5 12V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5M5 10a3 3 0 0 0-3 3v5h20v-5a3 3 0 0 0-6 0v1H8v-1a3 3 0 0 0-3-3zM5 18v3M19 18v3',
+    chevron: 'M6 9l6 6 6-6',
+    roof: 'M2 12L12 3l10 9M5 10v11h14V10M9 21v-7h6v7',
+    folder: 'M3 5h7l2 3h9v12H3z',
+
     house: 'M3 10l9-7 9 7v10h-6v-6H9v6H3z',
     menu: 'M4 6h16M4 12h16M4 18h16',
     x: 'M6 6l12 12M18 6L6 18',
@@ -127,7 +149,7 @@ function cats(p) {
 }
 
 function categoryIcon(name) {
-    const s = norm(name);
+    const s = norm(name).trim();
 
     const icons = {
         'eletrica': 'bolt',
@@ -138,6 +160,8 @@ function categoryIcon(name) {
         'marcenaria': 'hammer',
         'montagem de moveis': 'chair',
         'limpeza residencial': 'spark',
+        'limpeza': 'spark',
+        'montagem': 'chair',
         'alvenaria': 'brick',
         'serralheria': 'anvil',
         'chaveiro': 'key',
@@ -149,7 +173,7 @@ function categoryIcon(name) {
         'gesso e drywall': 'construction',
         'vidracaria': 'window',
         'limpeza de piscinas': 'waves',
-        'manutencao de telhados': 'house',
+        'manutencao de telhados': 'roof',
         'desentupimento': 'pipe',
         'dedetizacao': 'bug',
         'instalacao de cortinas e persianas': 'blinds',
@@ -398,13 +422,33 @@ function sorted(rows, sort = 'rating') {
 const art = `<svg viewBox="0 0 390 290" fill="none" aria-hidden="true"><circle cx="200" cy="148" r="120" fill="#d8edf3"/><circle cx="200" cy="148" r="94" fill="#e9f6f8"/><path d="M82 146L200 49l118 97" stroke="#77a8bd" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 136l96-78 96 78v108H104z" fill="#fff" stroke="#95bacb" stroke-width="2"/><path d="M87 145L200 50l113 95" stroke="#337c9f" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><rect x="172" y="158" width="56" height="86" rx="5" fill="#c9e5ee"/><rect x="122" y="150" width="36" height="42" rx="4" fill="#dfeff6" stroke="#a2c8d8" stroke-width="2"/><path d="M140 150v42m-18-21h36" stroke="#a2c8d8" stroke-width="2"/><rect x="242" y="150" width="36" height="42" rx="4" fill="#dfeff6" stroke="#a2c8d8" stroke-width="2"/><path d="M260 150v42m-18-21h36" stroke="#a2c8d8" stroke-width="2"/><circle cx="200" cy="113" r="15" fill="#d4eaf1"/><path d="M200 103v20m-10-10h20" stroke="#9ac3d3" stroke-width="2"/><path d="M51 244h298" stroke="#a9c9cf" stroke-width="2" stroke-linecap="round"/><g transform="translate(34 80)"><rect width="65" height="65" rx="19" fill="white" stroke="#d5e5eb"/><path d="M34 12L20 35h12l-3 18 17-25H34z" fill="#efbd63" stroke="#c69741" stroke-width="2"/></g><g transform="translate(280 98)"><rect width="68" height="68" rx="20" fill="white" stroke="#d5e5eb"/><path d="M34 15c-8 11-16 20-16 27a16 16 0 0 0 32 0c0-7-8-16-16-27z" fill="#c5e9f7" stroke="#5a9fbd" stroke-width="2"/></g><g transform="translate(263 206)"><rect width="100" height="44" rx="13" fill="#fff" stroke="#d6e8e3"/><circle cx="22" cy="22" r="12" fill="#dff3e9"/><path d="M16 22l4 4 8-9" stroke="#31865e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 17h43M42 26h32" stroke="#9abbb7" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(36 198)"><rect width="55" height="55" rx="17" fill="#fff" stroke="#d5e5eb"/><path d="M17 14h22v9H17zm22 5h6v9H28v14" stroke="#648fa9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g></svg>`;
 
 // Páginas e componentes da interface
+const serviceGroups = [
+    ['Instalações e manutenção', 'tool', ['eletrica','hidraulica','ar-condicionado','instalacao de tv','instalacao de cameras','manutencao de eletrodomesticos','informatica e redes']],
+    ['Reformas e construção', 'hammer', ['pintura','alvenaria','instalacao de pisos','gesso e drywall','manutencao de telhados','serralheria','vidracaria']],
+    ['Limpeza e conservação', 'spark', ['limpeza residencial','limpeza','limpeza de piscinas','limpeza de estofados','dedetizacao','jardinagem','desentupimento']],
+    ['Móveis e outros serviços', 'chair', ['marcenaria','montagem de moveis','montagem','chaveiro','instalacao de cortinas e persianas','reparos gerais']]
+];
+function groupedCategories() {
+    const categories = list('categorias');
+    const groups = serviceGroups.map(([title, symbol, names]) => ({title, symbol, items: categories.filter(c => names.includes(norm(c.nome).trim()))}));
+    const other = categories.filter(c => !serviceGroups.some(g => g[2].includes(norm(c.nome).trim())));
+    if (other.length) groups.push({title:'Outros serviços', symbol:'folder', items:other});
+    return groups.filter(g => g.items.length).map(g => `
+        <details class="service-group" name="service-groups">
+            <summary class="service-summary">
+                <span class="category-icon">${icon(g.symbol)}</span>
+                <span class="service-title"><strong>${esc(g.title)}</strong><small>${g.items.length} ${g.items.length === 1 ? 'serviço' : 'serviços'}</small></span>
+                <span class="service-chevron">${icon('chevron')}</span>
+            </summary>
+            <div class="service-content category-grid">${g.items.map(c => `
+                <button type="button" class="category" data-action="category" data-id="${esc(c.id)}">
+                    <span class="category-icon">${icon(categoryIcon(c.nome))}</span>${esc(c.nome)}
+                </button>`).join('')}</div>
+        </details>`).join('') || empty('Nenhuma categoria carregada', 'Cadastre categorias na área Gerenciar.', 'list');
+}
+
 function home() {
-    const categoryCards = list('categorias').map(c => `
-        <button class="category" data-action="category" data-id="${esc(c.id)}">
-            <span class="category-icon">${icon(categoryIcon(c.nome))}</span>
-            ${esc(c.nome)}
-        </button>
-    `).join('') || empty('Nenhuma categoria carregada', 'Cadastre categorias na área Gerenciar.', 'list');
+    const categoryCards = groupedCategories();
 
     const featured = sorted(list('prestadores')).slice(0, 3).map(provider).join('') ||
         empty('Nenhum profissional encontrado', 'Cadastre profissionais ou conecte a API.', 'users');
@@ -445,9 +489,9 @@ function home() {
         </section>
 
         <section class="section">
-            ${section('Qual serviço você precisa?', 'Escolha uma categoria para encontrar profissionais.',
+            ${section('Qual serviço você precisa?', 'Abra um grupo para encontrar o serviço que precisa.',
                 `<a class="link-btn" href="#profissionais" data-action="clearfilters">Ver todos ${icon('arrow')}</a>`)}
-            <div class="category-grid">${categoryCards}</div>
+            <div class="service-groups">${categoryCards}</div>
         </section>
 
         <section class="section">
