@@ -487,17 +487,6 @@ function home() {
                 <span class="eyebrow">${icon('house')} Soluções para o dia a dia</span>
                 <h1>Cuide da sua casa<br>com <em>quem entende.</em></h1>
                 <p>Encontre profissionais, compare preços e agende serviços residenciais no momento ideal para você.</p>
-                <form class="searchbar" id="heroSearch">
-                    <label class="searchfield">
-                        ${icon('search')}
-                        <input name="q" aria-label="Serviço ou profissional" placeholder="De qual serviço precisa?">
-                    </label>
-                    <label class="searchfield">
-                        ${icon('pin')}
-                        <input name="cidade" aria-label="Cidade" placeholder="Sua cidade">
-                    </label>
-                    <button class="btn primary">Buscar ${icon('arrow')}</button>
-                </form>
             </div>
             <div class="hero-art">${art}</div>
         </section>
